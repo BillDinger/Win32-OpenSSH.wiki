@@ -30,6 +30,6 @@ Get-Content .\administrators_authorized_keys_utf8 | Set-Content -Encoding utf8 -
 rm .\administrators_authorized_keys_utf8
 ```
 - Set the permissions of the `administrators_authorized_keys` file. For security purposes only `SYSTEM` and `Administrators` should have access to this file. Run the following commands from an elevated command prompt.
-  `icacls %ProgramData%\ssh\administrators_authorized_keys /remove "NT AUTHORITY\Authenticated Users"`
+  `icacls %ProgramData%\ssh\administrators_authorized_keys /remove "NT AUTHORITY\\Authenticated Users"`
   `icacls %ProgramData%\ssh\administrators_authorized_keys /inheritance:r`
 - Restart the sshd server from an elevated powershell window `Restart-Service -Name sshd -Force`
