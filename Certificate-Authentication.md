@@ -25,13 +25,14 @@ If you need to setup certificate based authentication for a user with admin priv
     - Note: If you have multiple users or keys add them into the file separated by a new line one after another.
 - After all keys have been set you need to set the file to use UTF-8 encoding. You can do this by either opening up the file inside notepad and choosing file -> save as and then under encoding selecting UTF-8 or run the following powershell commands iinside a elevated powershell window.
 ```
-copy-item .\administrators_authorized_keys .\administrators_authorized_keys_utf8
-Get-Content .\administrators_authorized_keys_utf8 | Set-Content -Encoding utf8 -path administrators_authorized_keys
-rm .\administrators_authorized_keys_utf8
+    copy-item .\administrators_authorized_keys .\administrators_authorized_keys_utf8
+    $content = Get-Content .\administrators_authorized_keys_utf8
+    $content | Set-Content -Encoding utf8 -path administrators_authorized_keys
+    rm .\administrators_authorized_keys_utf8
 ```
 - Set the permissions of the `administrators_authorized_keys` file. For security purposes only `SYSTEM` and `Administrators` should have access to this file. Run the following commands from an elevated command prompt.
 ```
-  icacls %ProgramData%\ssh\administrators_authorized_keys /remove "NT AUTHORITY\\Authenticated Users"
-  icacls %ProgramData%\ssh\administrators_authorized_keys /inheritance:r
+    icacls %ProgramData%\ssh\administrators_authorized_keys /remove "NT AUTHORITY\Authenticated Users"
+    icacls %ProgramData%\ssh\administrators_authorized_keys /inheritance:r
 ```
 - Restart the sshd server from an elevated powershell window `Restart-Service -Name sshd -Force`
